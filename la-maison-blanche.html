@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Maison Blanche — Restaurant Gastronomique · Hydra, Alger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0d0c0b;
+  --white:#f9f6f1;
+  --beige:#e8dfd0;
+  --beige-dark:#c9b99a;
+  --gold:#b8966e;
+  --gold-light:#d4b896;
+  --gold-pale:#f0e6d6;
+  --charcoal:#1a1916;
+  --warm-gray:#6b6460;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost','Helvetica Neue',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ══════════════════ NAV ══════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 3rem;
+  transition:all .5s ease;
+}
+nav.scrolled{
+  background:rgba(13,12,11,.92);
+  backdrop-filter:blur(16px);
+  padding:1rem 3rem;
+  border-bottom:1px solid rgba(184,150,110,.15);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:1rem;
+}
+.nav-logo-icon{
+  width:36px;height:36px;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.nav-logo-icon::before{
+  content:'';position:absolute;
+  width:22px;height:22px;
+  border:1px solid var(--gold);
+  transform:rotate(45deg);
+}
+.nav-logo-text{
+  font-family:var(--serif);font-size:1.1rem;font-weight:400;
+  letter-spacing:.08em;color:var(--white);
+}
+.nav-logo-sub{
+  font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);font-family:var(--sans);font-weight:400;
+  display:block;margin-top:.1rem;
+}
+.nav-links{
+  display:flex;align-items:center;gap:2.5rem;list-style:none;
+}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(249,246,241,.7);
+  transition:color .3s ease;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .3s ease;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid var(--gold);color:var(--gold);
+  padding:.6rem 1.5rem;
+  transition:all .3s ease;
+}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:1px;background:var(--white);transition:all .3s}
+
+/* ══════════════════ HERO ══════════════════ */
+.hero{
+  position:relative;height:100vh;min-height:700px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom, rgba(13,12,11,.3) 0%, rgba(13,12,11,.1) 40%, rgba(13,12,11,.5) 80%, rgba(13,12,11,.9) 100%),
+    linear-gradient(to right, rgba(13,12,11,.4) 0%, transparent 50%),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85&fit=crop') center/cover no-repeat;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  max-width:900px;
+  padding:2rem;
+  opacity:0;animation:heroFade 1.4s ease .3s forwards;
+}
+@keyframes heroFade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-eyebrow{
+  font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:40px;height:1px;background:var(--gold);opacity:.6;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:300;line-height:1.05;
+  letter-spacing:.02em;
+  margin-bottom:1.5rem;
+  color:var(--white);
+}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-subtitle{
+  font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(249,246,241,.65);font-weight:300;
+  margin-bottom:3rem;line-height:2;
+}
+.hero-actions{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+}
+.btn-primary{
+  background:var(--gold);color:var(--black);
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:.9rem 2.5rem;font-weight:500;
+  transition:all .3s ease;border:1px solid var(--gold);
+  font-family:var(--sans);
+}
+.btn-primary:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.btn-secondary{
+  border:1px solid rgba(249,246,241,.4);color:var(--white);
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:.9rem 2.5rem;font-weight:300;
+  transition:all .3s ease;font-family:var(--sans);
+}
+.btn-secondary:hover{border-color:var(--white);background:rgba(249,246,241,.06)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  color:rgba(249,246,241,.4);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  animation:pulse 2.5s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent)}
+
+/* ══════════════════ SECTION BASE ══════════════════ */
+section{padding:8rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 3rem}
+.section-label{
+  font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);font-weight:400;
+  display:flex;align-items:center;gap:1rem;margin-bottom:2rem;
+}
+.section-label::before{content:'';display:block;width:30px;height:1px;background:var(--gold);opacity:.7}
+.section-title{
+  font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;line-height:1.1;color:var(--white);
+  margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--gold-light)}
+.gold-rule{width:60px;height:1px;background:var(--gold);margin:2rem 0;opacity:.6}
+.body-text{
+  font-size:.95rem;line-height:1.9;color:rgba(249,246,241,.65);
+  max-width:52ch;
+}
+
+/* ══════════════════ FADE-IN ANIMATION ══════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ══════════════════ IDENTITY STRIP ══════════════════ */
+.identity-strip{
+  border-top:1px solid rgba(184,150,110,.15);
+  border-bottom:1px solid rgba(184,150,110,.15);
+  padding:2rem 0;background:var(--charcoal);
+}
+.strip-inner{
+  max-width:1200px;margin:0 auto;padding:0 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.strip-item{
+  display:flex;align-items:center;gap:.9rem;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(249,246,241,.5);
+}
+.strip-item svg{color:var(--gold);flex-shrink:0;width:16px;height:16px}
+.strip-divider{width:1px;height:30px;background:rgba(184,150,110,.2)}
+
+/* ══════════════════ ABOUT ══════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-image-stack{position:relative;height:600px}
+.about-img-main{
+  position:absolute;right:0;top:0;width:78%;height:85%;
+  object-fit:cover;object-position:center;
+}
+.about-img-accent{
+  position:absolute;left:0;bottom:0;width:50%;height:55%;
+  object-fit:cover;object-position:center;
+  border:6px solid var(--black);
+}
+.about-ornament{
+  position:absolute;left:0;top:60px;
+  width:80px;height:80px;
+  border:1px solid rgba(184,150,110,.3);
+  transform:rotate(45deg);
+}
+.stats-row{display:flex;gap:3rem;margin-top:3rem}
+.stat-item{border-top:1px solid rgba(184,150,110,.25);padding-top:1.2rem}
+.stat-number{
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;
+  color:var(--gold-light);line-height:1;
+}
+.stat-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm-gray);margin-top:.4rem}
+
+/* ══════════════════ GALLERY ══════════════════ */
+.gallery-section{background:var(--charcoal);padding:8rem 0}
+.gallery-intro{
+  max-width:1200px;margin:0 auto;padding:0 3rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;flex-wrap:wrap;gap:2rem;
+}
+.gallery-grid{
+  max-width:1200px;margin:0 auto;padding:0 3rem;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto auto auto;
+  gap:16px;
+}
+.gal-item{overflow:hidden;position:relative;cursor:pointer}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,12,11,.6) 0%,transparent 50%);
+  opacity:0;transition:opacity .4s ease;
+}
+.gal-item:hover::after{opacity:1}
+.gal-1{grid-column:1/6;grid-row:1/2;height:380px}
+.gal-2{grid-column:6/9;grid-row:1/2;height:380px}
+.gal-3{grid-column:9/13;grid-row:1/2;height:380px}
+.gal-4{grid-column:1/5;grid-row:2/3;height:300px}
+.gal-5{grid-column:5/9;grid-row:2/3;height:300px}
+.gal-6{grid-column:9/13;grid-row:2/3;height:300px}
+.gal-7{grid-column:1/4;grid-row:3/4;height:260px}
+.gal-8{grid-column:4/8;grid-row:3/4;height:260px}
+.gal-9{grid-column:8/13;grid-row:3/4;height:260px}
+
+/* ══════════════════ MENU ══════════════════ */
+.menu-section{background:var(--black)}
+.menu-tabs{
+  display:flex;gap:0;border-bottom:1px solid rgba(184,150,110,.15);
+  overflow-x:auto;margin-bottom:4rem;
+  scrollbar-width:none;
+}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tab{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(249,246,241,.45);
+  padding:1rem 1.8rem;cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .3s ease;font-family:var(--sans);background:none;border:none;
+  border-bottom:2px solid transparent;
+}
+.menu-tab:hover{color:rgba(249,246,241,.8)}
+.menu-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-category-title{
+  font-family:var(--serif);font-size:2.2rem;font-weight:300;
+  color:var(--white);margin-bottom:.5rem;
+}
+.menu-category-sub{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2.5rem;
+}
+.menu-items{list-style:none}
+.menu-item{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:1.2rem 0;
+  border-bottom:1px solid rgba(184,150,110,.1);
+  transition:border-color .3s;
+  gap:1rem;
+}
+.menu-item:hover{border-bottom-color:rgba(184,150,110,.3)}
+.menu-item:last-child{border-bottom:none}
+.item-name{
+  font-family:var(--serif);font-size:1.05rem;font-weight:400;
+  color:var(--white);flex:1;line-height:1.4;
+}
+.item-desc{
+  font-size:.78rem;color:rgba(249,246,241,.45);
+  font-style:italic;display:block;margin-top:.2rem;
+}
+.item-price{
+  font-family:var(--serif);font-size:1rem;font-weight:300;
+  color:var(--gold);white-space:nowrap;
+}
+.menu-columns{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem}
+.menu-block{margin-bottom:3rem}
+.menu-block-title{
+  font-family:var(--serif);font-size:1.5rem;font-weight:400;
+  color:var(--gold-light);
+  padding-bottom:.8rem;
+  border-bottom:1px solid rgba(184,150,110,.2);
+  margin-bottom:1.5rem;
+}
+
+/* ══════════════════ HOURS SECTION ══════════════════ */
+.hours-section{
+  background:var(--charcoal);
+  border-top:1px solid rgba(184,150,110,.1);
+}
+.hours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.hours-block{
+  padding:4rem;
+  border-right:1px solid rgba(184,150,110,.1);
+}
+.hours-block:last-child{border-right:none}
+.hours-label{
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+}
+.hours-name{
+  font-family:var(--serif);font-size:1.8rem;font-weight:300;
+  color:var(--white);margin-bottom:1rem;
+}
+.hours-time{
+  font-size:.88rem;color:rgba(249,246,241,.6);line-height:2.2;
+}
+
+/* ══════════════════ RESERVATION ══════════════════ */
+.reservation-section{
+  background:url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1400&q=80&fit=crop') center/cover no-repeat;
+  position:relative;
+}
+.reservation-section::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(13,12,11,.82);
+}
+.reservation-section>.container{position:relative;z-index:1;text-align:center;max-width:700px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.form-input,.form-select,.form-textarea{
+  background:rgba(249,246,241,.05);
+  border:1px solid rgba(184,150,110,.2);
+  color:var(--white);
+  padding:.8rem 1rem;
+  font-family:var(--sans);font-size:.88rem;font-weight:300;
+  transition:border-color .3s ease;
+  outline:none;
+  -webkit-appearance:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-select option{background:var(--charcoal)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-submit{
+  grid-column:1/-1;
+  background:var(--gold);color:var(--black);
+  border:none;cursor:pointer;
+  font-family:var(--sans);
+  font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+  padding:1rem;font-weight:500;
+  transition:all .3s ease;margin-top:.5rem;
+}
+.form-submit:hover{background:var(--gold-light)}
+
+/* ══════════════════ CONTACT ══════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info-item{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  margin-bottom:2.5rem;
+}
+.contact-icon{
+  width:40px;height:40px;border:1px solid rgba(184,150,110,.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  color:var(--gold);
+}
+.contact-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.contact-value{font-size:.95rem;color:rgba(249,246,241,.8);line-height:1.7}
+.social-row{display:flex;gap:1rem;margin-top:3rem}
+.social-link{
+  width:38px;height:38px;border:1px solid rgba(184,150,110,.25);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(249,246,241,.5);font-size:.7rem;
+  transition:all .3s;
+}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MAP placeholder */
+.map-placeholder{
+  width:100%;height:360px;
+  background:linear-gradient(135deg,var(--charcoal) 0%,rgba(30,28,25,1) 100%);
+  border:1px solid rgba(184,150,110,.1);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+  color:rgba(249,246,241,.3);
+}
+.map-placeholder svg{color:var(--gold);opacity:.5}
+.map-placeholder p{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* ══════════════════ FOOTER ══════════════════ */
+footer{
+  background:var(--charcoal);
+  border-top:1px solid rgba(184,150,110,.12);
+  padding:4rem 0 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;padding-bottom:3rem;
+  border-bottom:1px solid rgba(184,150,110,.1);
+  margin-bottom:2rem;
+}
+.footer-brand-text{
+  font-size:.85rem;line-height:1.9;color:rgba(249,246,241,.45);
+  margin-top:1rem;max-width:28ch;
+}
+.footer-col-title{
+  font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-links a{
+  font-size:.82rem;color:rgba(249,246,241,.5);
+  transition:color .3s;
+}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.72rem;color:rgba(249,246,241,.25);letter-spacing:.1em}
+.footer-logo-text{
+  font-family:var(--serif);font-size:1.5rem;font-weight:300;
+  color:var(--white);letter-spacing:.05em;
+}
+
+/* ══════════════════ MOBILE MENU ══════════════════ */
+.mobile-nav{
+  position:fixed;inset:0;z-index:99;
+  background:rgba(13,12,11,.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2rem;
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav a{
+  font-family:var(--serif);font-size:2rem;font-weight:300;
+  color:rgba(249,246,241,.7);letter-spacing:.05em;
+  transition:color .3s;
+}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav-close{
+  position:absolute;top:2rem;right:2rem;
+  background:none;border:none;color:var(--white);
+  font-size:1.5rem;cursor:pointer;padding:.5rem;
+}
+
+/* ══════════════════ RESPONSIVE ══════════════════ */
+@media(max-width:1024px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .about-image-stack{height:400px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .hours-grid{grid-template-columns:1fr}
+  .hours-block{border-right:none;border-bottom:1px solid rgba(184,150,110,.1);padding:2.5rem}
+  .hours-block:last-child{border-bottom:none}
+}
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem}
+  nav.scrolled{padding:.9rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  section{padding:5rem 0}
+  .container{padding:0 1.5rem}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
+  .gal-1,.gal-2,.gal-3,.gal-4,.gal-5,.gal-6,.gal-7,.gal-8,.gal-9{
+    grid-column:auto;grid-row:auto;height:200px;
+  }
+  .gal-1,.gal-4,.gal-7{grid-column:1/-1;height:260px}
+  .menu-columns{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+  .stats-row{gap:1.5rem}
+  .footer-top{grid-template-columns:1fr}
+  .strip-inner{flex-direction:column;align-items:flex-start;gap:1rem}
+  .strip-divider{display:none}
+  .about-image-stack{height:320px;margin-bottom:2rem}
+  .hero-actions{flex-direction:column;align-items:center}
+  .hero-title{font-size:clamp(2.5rem,10vw,4rem)}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV OVERLAY -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Fermer">✕</button>
+  <a href="#about" onclick="closeMobileNav()">Notre Histoire</a>
+  <a href="#gallery" onclick="closeMobileNav()">Galerie</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#reservation" onclick="closeMobileNav()">Réservation</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    <div>
+      <span class="nav-logo-text">La Maison Blanche</span>
+      <span class="nav-logo-sub">Gastro · Brunch · Asiatique</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Histoire</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Hydra, Alger — Depuis 2020</div>
+    <h1 class="hero-title">La Maison<br><em>Blanche</em></h1>
+    <p class="hero-subtitle">Gastronomique · Brunch · Asiatique<br>Un cadre extérieur d'exception</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Voir le Menu</a>
+      <a href="#reservation" class="btn-secondary">Réserver une Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- IDENTITY STRIP -->
+<div class="identity-strip">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+      Hydra, Alger
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      05 41 55 96 72
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Ouvert tous les jours
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 2a10 10 0 0 1 10 10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      34,6K Abonnés Instagram
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-stack reveal">
+        <div class="about-ornament"></div>
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=700&q=85&fit=crop" alt="Salle de restaurant La Maison Blanche" loading="lazy">
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=85&fit=crop" alt="Plat gastronomique" loading="lazy">
+      </div>
+      <div>
+        <div class="section-label reveal">Notre Histoire</div>
+        <h2 class="section-title reveal reveal-delay-1">L'art de la<br><em>table parfaite</em></h2>
+        <div class="gold-rule reveal reveal-delay-2"></div>
+        <p class="body-text reveal reveal-delay-2">
+          Nichée au cœur d'Hydra, La Maison Blanche est bien plus qu'un restaurant — c'est une expérience sensorielle complète. Dans un cadre extérieur d'exception, nous célébrons la gastronomie française et les saveurs asiatiques dans une harmonie rare.
+        </p>
+        <p class="body-text reveal reveal-delay-3" style="margin-top:1.2rem">
+          Notre chef et son équipe vous invitent à un voyage culinaire entre tradition raffinée et modernité créative, du brunch dominical au dîner gastronomique en lumière tamisée.
+        </p>
+        <div class="stats-row reveal reveal-delay-4">
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Expériences<br>culinaires</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">34K</div>
+            <div class="stat-label">Abonnés<br>Instagram</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Soirées<br>inoubliables</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-intro reveal">
+    <div>
+      <div class="section-label">Notre Galerie</div>
+      <h2 class="section-title">Chaque plat,<br><em>une œuvre</em></h2>
+    </div>
+    <p class="body-text" style="max-width:36ch">
+      Des assiettes qui racontent une histoire, dans un décor pensé pour l'exception.
+    </p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item gal-1 reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&fit=crop" alt="Cuisine gastronomique" loading="lazy"></div>
+    <div class="gal-item gal-2 reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80&fit=crop" alt="Plat signature" loading="lazy"></div>
+    <div class="gal-item gal-3 reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80&fit=crop" alt="Sushi asiatique" loading="lazy"></div>
+    <div class="gal-item gal-4 reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=500&q=80&fit=crop" alt="Salle du restaurant" loading="lazy"></div>
+    <div class="gal-item gal-5 reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80&fit=crop" alt="Viande grillée" loading="lazy"></div>
+    <div class="gal-item gal-6 reveal reveal-delay-3"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80&fit=crop" alt="Dessert raffiné" loading="lazy"></div>
+    <div class="gal-item gal-7 reveal"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80&fit=crop" alt="Cocktail signature" loading="lazy"></div>
+    <div class="gal-item gal-8 reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1485921325833-c519f76c4927?w=500&q=80&fit=crop" alt="Brunch élégant" loading="lazy"></div>
+    <div class="gal-item gal-9 reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=500&q=80&fit=crop" alt="Ambiance restaurant" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:2rem">
+      <div>
+        <div class="section-label reveal">Menu Gastronomique</div>
+        <h2 class="section-title reveal reveal-delay-1">Notre Carte<br><em>& Saveurs</em></h2>
+      </div>
+      <p class="body-text reveal" style="max-width:34ch;font-size:.82rem">
+        Prix en dinars algériens (DA). Tous les prix s'entendent service compris.
+      </p>
+    </div>
+
+    <div class="menu-tabs reveal" role="tablist">
+      <button class="menu-tab active" onclick="switchTab(this,'gastronomie')" role="tab">Gastronomie</button>
+      <button class="menu-tab" onclick="switchTab(this,'sale')" role="tab">Salé</button>
+      <button class="menu-tab" onclick="switchTab(this,'sucre')" role="tab">Sucré</button>
+      <button class="menu-tab" onclick="switchTab(this,'asiatique')" role="tab">Asiatique</button>
+      <button class="menu-tab" onclick="switchTab(this,'boissons')" role="tab">Boissons</button>
+    </div>
+
+    <!-- GASTRONOMIE -->
+    <div class="menu-panel active" id="panel-gastronomie">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Entrées Froides</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Carpaccio de Poulpe</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Burrata sur un Carpaccio de Tomate, Sauce Pesto</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Duo de Carpaccios</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Carpaccio de Boeuf à la Brisure de Truffes</span></div><span class="item-price">2 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Charlotte d'Avocat à la Mousse de Saumon</span></div><span class="item-price">2 400 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cheesecake au Saumon et son Caviar de Lumps</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Burrata sur un Carpaccio de Boeuf</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Médaillon de Foie Gras accompagné d'un Croustillon de Fruits Exotiques (Mangue)</span></div><span class="item-price">2 600 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Entrées Chaudes</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Filet de Rouget de Roche à la Mousseline de Carotte et son Vinaigre d'Orange</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cromesquis d'Escargots et son Panna Cotta Citronné</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Escargots de Bourgogne</span></div><span class="item-price">2 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Duo de Calamars, Crevettes, Basilic, Sautés à l'Ail</span></div><span class="item-price">2 300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Gambas à la Tempura (5 Pièces)</span></div><span class="item-price">2 400 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Noix de Saint Jacques à la Chair de Crabe</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Tarte aux Crevettes à la Compote de Tomate et Basilic</span></div><span class="item-price">2 500 DA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Poissons</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Filet de Mérou au Gingembre</span></div><span class="item-price">3 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cassoulade de Lotte</span></div><span class="item-price">3 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Pavé de Saumon à l'Orange</span></div><span class="item-price">3 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Loup de Mer Sauce Corail</span></div><span class="item-price">3 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Filet de Dorade, Sauce Crustacés</span></div><span class="item-price">3 700 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crevettes (300g)</span></div><span class="item-price">4 500 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Pâtes Fraîches</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Penne à l'Arabiata</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Carbonara</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Ravioli aux Crevettes à la Sauce Corail</span></div><span class="item-price">2 600 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">A Matriciana</span></div><span class="item-price">2 700 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Linguines à la Scolio</span></div><span class="item-price">3 500 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Desserts</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Profiterole au Chocolat Mou</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Pavlova aux Fruits Rouges</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Baba à la Fleur d'Oranger, Chantilly</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crème Brulée</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Fondant au Chocolat et sa Boule de Glace</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Tiramisu</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cheesecake du Chef</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Nougat Glacé au Coulis de Fruits Rouges</span></div><span class="item-price">1 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Fruits de Saison</span></div><span class="item-price">1 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Café Gourmand (4 Mignardises)</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Assiette de Fromages</span></div><span class="item-price">1 600 DA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALÉ -->
+    <div class="menu-panel" id="panel-sale">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Crêpes Salées</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Crêpe Poulet, Champignon</span><span class="item-desc">*Salade en accompagnement</span></div><span class="item-price">1 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Saumon Fumé</span><span class="item-desc">*Salade en accompagnement</span></div><span class="item-price">1 800 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Club Sandwichs</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Poulet Fumé Artisanal (2)</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Saumon Fumé (2)</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-desc">*Pommes allumettes en accompagnement</span></div></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Toasts</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Toast Saumon Avocat (2)</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Toast Guacamole Mozzrella (2)</span></div><span class="item-price">2 000 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Burgers</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Minis Burgers Poulet Pané, Sauce Champignons</span><span class="item-desc">Sur crème fromagère champignons (2 minis)</span></div><span class="item-price">1 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Mini Bugers Viandes, Sauce Champignons</span><span class="item-desc">*Pommes allumettes en accompagnement</span></div><span class="item-price">1 800 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Burritos</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Viande</span><span class="item-desc">*Salade en accompagnement</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Poulet</span><span class="item-desc">*Salade en accompagnement</span></div><span class="item-price">1 900 DA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Box (24 Pièces)</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">California (6 Pièces) · Crunchy (6 Pièces) · Maki Avocat (3 Pièces) · Maki Saumon (3 Pièces) · Nigiri Saumon (6 Pièces)</span></div><span class="item-price">5 200 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Box (50 Pièces)</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">California (10 Pièces) · Crunchy (8 Pièces) · Maki Avocat (8 Pièces) · Maki Saumon (8 Pièces) · Nigiri Saumon (8 Pièces) · Futo Maki (8 Pièces)</span></div><span class="item-price">11 000 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Brunch</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Oeuf Brouillé aux Champignons</span></div><span class="item-price">1 600 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Oeuf Brouillé au Saumon Fumé</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Oeuf Bénédicte</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Oeuf Pané Coeur Coulant</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Burrata sur un Carpaccio de Tomate</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Tortilla Maison Blanche</span></div><span class="item-price">2 000 DA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCRÉ -->
+    <div class="menu-panel" id="panel-sucre">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Crêpes Sucrées</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Crêpe Chocolat Blanc / Coco / Noisette</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Chocolat Noir</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Pistache</span></div><span class="item-price">1 100 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Caramel Beurre Salé</span></div><span class="item-price">1 100 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Spéculoos</span></div><span class="item-price">1 300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Crêpe Nutella</span></div><span class="item-price">1 500 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Gaufres / Pancakes</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Chocolat Blanc / Noir</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Caramel Beurre Salé</span></div><span class="item-price">1 300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Pistache</span></div><span class="item-price">1 300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Coco</span></div><span class="item-price">1 300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Nutella</span></div><span class="item-price">1 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Lava</span></div><span class="item-price">1 700 DA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Brunch Sucré</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Banane Sautée au Sucre Roux, Cannelle, Spéculoos</span></div><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Granola Bowl</span></div><span class="item-price">1 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Brioche Pain Perdu Nutella Banane, Boule de Glace</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Brioche Pain Perdu Caramel Beurre Salé avec une Boule de Glace</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Hot Cookie</span></div><span class="item-price">2 000 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Viennoiseries</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Mini Croissant au Beurre (2)</span></div><span class="item-price">300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Mini Pain au Chocolat (2)</span></div><span class="item-price">300 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cake à l'Orange / Citron</span></div><span class="item-price">350 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cake Chocolat Banane</span></div><span class="item-price">350 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Toast (2) Beurre, Confiture au Choix</span></div><span class="item-price">400 DA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASIATIQUE -->
+    <div class="menu-panel" id="panel-asiatique">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Asiatique</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">Maki Avocat (12 Pièces)</span></div><span class="item-price">1 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Poulet Thaï</span></div><span class="item-price">2 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Maki Saumon (12 Pièces)</span></div><span class="item-price">2 200 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Sushi California (Saumon - Avocat) 8 Pièces</span></div><span class="item-price">2 400 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Sushi Crunchy (10 Pièces)</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Nems aux Crevettes au Parfum de Menthe et Sauge</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Duo de Club Sushi</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Sushi Crispy (10 Pièces)</span></div><span class="item-price">2 500 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Futo Maki (10 Pièces)</span></div><span class="item-price">2 600 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Wok Poulet</span></div><span class="item-price">2 600 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Poke Bowl (Saumon - Avocat)</span></div><span class="item-price">2 700 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Taco Sushi</span></div><span class="item-price">2 700 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Nigiri (8 Pièces)</span></div><span class="item-price">2 800 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Wok Boeuf</span></div><span class="item-price">2 900 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Ramens au Bœuf</span></div><span class="item-price">3 000 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Ramens aux Crevettes</span></div><span class="item-price">3 300 DA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Box (24 Pièces)</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">California (6 Pièces) · Crunchy (6 Pièces) · Maki Avocat (3 Pièces) · Maki Saumon (3 Pièces) · Nigiri Saumon (6 Pièces)</span></div><span class="item-price">5 200 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Box (50 Pièces)</div>
+            <ul class="menu-items">
+              <li class="menu-item"><div><span class="item-name">California (10 Pièces) · Crunchy (8 Pièces) · Maki Avocat (8 Pièces) · Maki Saumon (8 Pièces) · Nigiri Saumon (8 Pièces) · Futo Maki (8 Pièces)</span></div><span class="item-price">11 000 DA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOISSONS -->
+    <div class="menu-panel" id="panel-boissons">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Latté</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Latté Art</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Cannelle Sucre Roux</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Vanille</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Caramel</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Noisette</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Pistachio</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Matcha Fraise</span><span class="item-price">900 DA</span></li>
+              <li class="menu-item"><span class="item-name">Latté Matcha Vanille</span><span class="item-price">900 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Macchiato</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Macchiato</span><span class="item-price">400 DA</span></li>
+              <li class="menu-item"><span class="item-name">Macchiato Caramel</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Macchiato Vanille</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Macchiato Noisette</span><span class="item-price">600 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Boissons Chaudes</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Café</span><span class="item-price">400 DA</span></li>
+              <li class="menu-item"><span class="item-name">Café Noisette</span><span class="item-price">400 DA</span></li>
+              <li class="menu-item"><span class="item-name">Lait Chaud</span><span class="item-price">300 DA</span></li>
+              <li class="menu-item"><span class="item-name">Cappuccino</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Café au Lait</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Lait au Chocolat</span><span class="item-price">400 DA</span></li>
+              <li class="menu-item"><span class="item-name">Chocolat Chaud</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Chocolat Chaud Catalan (Zeste d'Orange)</span><span class="item-price">800 DA</span></li>
+              <li class="menu-item"><span class="item-name">Chocolat Chaud Meringué, Boule de Glace</span><span class="item-price">1 000 DA</span></li>
+              <li class="menu-item"><span class="item-name">Thé Maison</span><span class="item-price">300 DA</span></li>
+              <li class="menu-item"><span class="item-name">Tisane</span><span class="item-price">300 DA</span></li>
+              <li class="menu-item"><span class="item-name">Thé Infusion au Choix</span><span class="item-price">400 DA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="menu-block">
+            <div class="menu-block-title">Cocktails</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Blue Lagoon</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Bahamas Sand</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Parfum des Femmes</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Piña Colada Fraise</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Classique</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Oriental</span><span class="item-price">600 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Mangue Coco</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Kiwi</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Black</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Mojito Fraise</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Ice Tea Pêche ou Fruits des Bois</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><div><span class="item-name">Cocktail Maison Blanche</span><span class="item-desc">Coco, vanille, fruit de la passion, ananas, citron</span></div><span class="item-price">1 000 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Bio</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Ananas - Pomme - Menthe</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Concombre - Miel - Citron - Banane - Graines Anis</span><span class="item-price">800 DA</span></li>
+              <li class="menu-item"><span class="item-name">Orange - Fraise - Pomme - Ananas</span><span class="item-price">800 DA</span></li>
+              <li class="menu-item"><span class="item-name">Banane - Gingembre - Mangue</span><span class="item-price">800 DA</span></li>
+              <li class="menu-item"><span class="item-name">Orange - Carotte - Potiron - Dattes</span><span class="item-price">800 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Jus Nature</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Jus d'Orange</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Jus de Citron</span><span class="item-price">500 DA</span></li>
+              <li class="menu-item"><span class="item-name">Jus de Fraise</span><span class="item-price">700 DA</span></li>
+              <li class="menu-item"><span class="item-name">Jus de Mangue</span><span class="item-price">800 DA</span></li>
+            </ul>
+          </div>
+          <div class="menu-block">
+            <div class="menu-block-title">Boissons Fraîches</div>
+            <ul class="menu-items">
+              <li class="menu-item"><span class="item-name">Eau Minérale PM</span><span class="item-price">150 DA</span></li>
+              <li class="menu-item"><span class="item-name">Eau Minérale GM</span><span class="item-price">200 DA</span></li>
+              <li class="menu-item"><span class="item-name">Eau Pétillante PM</span><span class="item-price">150 DA</span></li>
+              <li class="menu-item"><span class="item-name">Eau Pétillante GM</span><span class="item-price">200 DA</span></li>
+              <li class="menu-item"><span class="item-name">Soda</span><span class="item-price">250 DA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section" id="hours" style="padding:0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 3rem">
+    <div style="text-align:center;padding:5rem 0 3rem">
+      <div class="section-label reveal" style="justify-content:center">Horaires d'Ouverture</div>
+      <h2 class="section-title reveal reveal-delay-1" style="text-align:center">Ouvert <em>tous les jours</em></h2>
+    </div>
+  </div>
+  <div class="hours-grid">
+    <div class="hours-block reveal">
+      <div class="hours-label">Brunch</div>
+      <div class="hours-name">Brunch</div>
+      <div class="hours-time">9h00 — 18h00</div>
+    </div>
+    <div class="hours-block reveal reveal-delay-1">
+      <div class="hours-label">Cuisine Asiatique</div>
+      <div class="hours-name">Asiatique</div>
+      <div class="hours-time">11h00 — 23h00</div>
+    </div>
+    <div class="hours-block reveal reveal-delay-2">
+      <div class="hours-label">Fine Dining</div>
+      <div class="hours-name">Gastronomie</div>
+      <div class="hours-time">11h30 — 14h30<br>18h00 — 23h00</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation-section" id="reservation">
+  <div class="container" style="max-width:700px">
+    <div class="section-label reveal" style="justify-content:center">Réservation</div>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center">Réservez<br><em>votre table</em></h2>
+    <p class="body-text reveal reveal-delay-2" style="text-align:center;margin:0 auto">Pour toute réservation ou événement privé, contactez-nous directement ou remplissez le formulaire.</p>
+    <form class="form-grid reveal reveal-delay-3" onsubmit="handleForm(event)">
+      <div class="form-group">
+        <label class="form-label">Nom Complet</label>
+        <input type="text" class="form-input" placeholder="Votre nom" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Téléphone</label>
+        <input type="tel" class="form-input" placeholder="05 XX XX XX XX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Heure</label>
+        <select class="form-select form-input">
+          <option value="">Choisir l'heure</option>
+          <option>12h00</option><option>12h30</option>
+          <option>13h00</option><option>13h30</option>
+          <option>19h00</option><option>19h30</option>
+          <option>20h00</option><option>20h30</option>
+          <option>21h00</option><option>21h30</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nombre de Personnes</label>
+        <select class="form-select form-input">
+          <option>1 personne</option><option>2 personnes</option>
+          <option>3 personnes</option><option>4 personnes</option>
+          <option>5 personnes</option><option>6 personnes</option>
+          <option>7+ personnes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service</label>
+        <select class="form-select form-input">
+          <option>Gastronomie</option>
+          <option>Brunch</option>
+          <option>Asiatique</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Message (optionnel)</label>
+        <textarea class="form-textarea form-input" placeholder="Allergies, occasions spéciales..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Envoyer la Demande de Réservation</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label reveal">Nous Trouver</div>
+        <h2 class="section-title reveal reveal-delay-1">Venez nous<br><em>rendre visite</em></h2>
+        <div class="gold-rule reveal reveal-delay-2"></div>
+
+        <div class="contact-info-item reveal reveal-delay-2">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-value">Hydra, Alger<br>Algérie</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-3">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-value">05 41 55 96 72</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-3">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Horaires</div>
+            <div class="contact-value">Ouvert tous les jours<br>9h00 — 23h00</div>
+          </div>
+        </div>
+
+        <div class="social-row reveal reveal-delay-4">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="tel:0541559672" class="social-link" aria-label="Appeler">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="map-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Hydra, Alger</p>
+          <a href="https://maps.google.com/?q=Hydra+Alger" target="_blank" rel="noopener" style="font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid rgba(184,150,110,.3);padding-bottom:2px;margin-top:.5rem">Ouvrir dans Maps</a>
+        </div>
+        <div style="margin-top:1.5rem;padding:2rem;border:1px solid rgba(184,150,110,.12);background:var(--charcoal)">
+          <div style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Réservations & Événements</div>
+          <p style="font-size:.88rem;color:rgba(249,246,241,.6);line-height:1.8">
+            Pour vos événements privés, repas d'entreprise ou célébrations, contactez-nous directement par téléphone ou via le formulaire de réservation.
+          </p>
+          <a href="tel:0541559672" style="display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">
+            <span>05 41 55 96 72</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">La Maison Blanche</div>
+        <p class="footer-brand-text">Gastro · Brunch · Asiatique<br>Un cadre extérieur d'exception à Hydra, Alger.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#about">Notre Histoire</a></li>
+          <li><a href="#gallery">Galerie</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Menu</div>
+        <ul class="footer-links">
+          <li><a href="#menu" onclick="document.querySelector('[onclick*=gastronomie]').click()">Gastronomie</a></li>
+          <li><a href="#menu" onclick="document.querySelector('[onclick*=sale]').click()">Salé & Brunch</a></li>
+          <li><a href="#menu" onclick="document.querySelector('[onclick*=sucre]').click()">Sucré</a></li>
+          <li><a href="#menu" onclick="document.querySelector('[onclick*=asiatique]').click()">Asiatique</a></li>
+          <li><a href="#menu" onclick="document.querySelector('[onclick*=boissons]').click()">Boissons</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Horaires</div>
+        <ul class="footer-links">
+          <li><a href="#hours">Brunch · 9h - 18h</a></li>
+          <li><a href="#hours">Asiatique · 11h - 23h</a></li>
+          <li><a href="#hours">Gastro · 11h30 - 14h30</a></li>
+          <li><a href="#hours">Gastro · 18h - 23h</a></li>
+        </ul>
+        <div style="margin-top:1.5rem">
+          <div class="footer-col-title">Contact</div>
+          <a href="tel:0541559672" style="font-size:.82rem;color:rgba(249,246,241,.5);transition:color .3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(249,246,241,.5)'">05 41 55 96 72</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 La Maison Blanche. Tous droits réservés.</span>
+      <div style="display:flex;gap:1.5rem">
+        <a href="#" style="font-size:.68rem;color:rgba(249,246,241,.25);letter-spacing:.1em">Instagram</a>
+        <a href="#" style="font-size:.68rem;color:rgba(249,246,241,.25);letter-spacing:.1em">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>80);
+});
+
+// Scroll reveal
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+// Menu tabs
+function switchTab(btn,panelId){
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+panelId).classList.add('active');
+}
+
+// Mobile nav
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');document.body.style.overflow='hidden'}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.body.style.overflow=''}
+
+// Form
+function handleForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Demande envoyée — Merci !';
+  btn.style.background='#5a8a5a';
+  setTimeout(()=>{btn.textContent='Envoyer la Demande de Réservation';btn.style.background='';e.target.reset()},4000);
+}
+</script>
+</body>
+</html>
